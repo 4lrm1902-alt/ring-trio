@@ -1,0 +1,116 @@
+/* 勝利の祝い。どの要素も素の状態が「最後の姿」で、動きはそこへ向かう */
+body.fest{--r1:#d9a52b;--r2:#c3261f;background:#b01b17}
+body.fest[data-fest="2"]{--r1:#ff2f74;--r2:#00a8e0;background:#17112e}
+body.fest[data-fest="3"]{--r1:#8a4bff;--r2:#19b5e8;background:#1c1740}
+#sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.rays{position:absolute;left:50%;top:44%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;border-radius:50%;background:repeating-conic-gradient(var(--r1) 0 7.5deg,var(--r2) 7.5deg 15deg);animation:turn 90s linear infinite}
+#sky .rays{opacity:.2}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+
+/* 共通 */
+#party{position:fixed;inset:0;z-index:20;overflow:hidden;text-align:center;animation:rise .4s ease-out}
+#party h2{font-size:clamp(32px,8vw,58px);font-weight:900;line-height:1.15;overflow-wrap:anywhere}
+#psub{font-size:17px;font-weight:700}
+.btns{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;justify-content:center;transition:opacity .3s}
+#party:not(.done) .btns{opacity:0;visibility:hidden}
+.btns button{min-width:136px;font-size:18px;min-height:52px;background:#0009}
+.btns button:hover:not(:disabled){background:#000c}
+.btns .main{background:#ffd766;color:#3a0d0c}.btns .main:hover:not(:disabled){background:#ffe697}
+#pskip{position:absolute;z-index:9;top:12px;right:12px;background:#0008}
+#pskip:hover:not(:disabled){background:#000b}
+
+/* 1 門松 */
+.w1{background:#b01b17}
+.w1 .rays{opacity:.8}
+.kfan{position:absolute;left:50%;top:50%;width:min(128vh,150vw);transform:translate(-50%,-62%)}
+.fan{transform-origin:100px 100px;transform:rotate(var(--a));animation:open .9s 2.9s cubic-bezier(.2,1.2,.4,1) backwards}
+.sea{position:absolute;left:0;right:0;bottom:0;height:clamp(44px,12vh,110px)}
+.sea svg{width:100%;height:100%}
+.kado{--kh:min(72vh,148vw);position:absolute;left:50%;bottom:clamp(150px,24vh,230px);height:var(--kh);aspect-ratio:300/460;margin-left:calc(var(--kh)*-.326);transform-origin:50% 98%;animation:zoom 2.2s 1.55s backwards}
+.kado>svg:first-child{height:100%}
+@keyframes zoom{0%{transform:translateY(-38vh) scale(.05);opacity:0;animation-timing-function:cubic-bezier(.2,1.5,.4,1)}24%{transform:translateY(-25vh) scale(.4);opacity:1}46%{transform:translateY(-24vh) scale(.42);animation-timing-function:cubic-bezier(.7,0,.2,1)}88%{transform:scale(1.07)}to{transform:none}}
+.kusu{position:absolute;left:50%;top:0;height:60vh;aspect-ratio:300/420;margin-left:calc(60vh*-.3571);transform-origin:50% 0;animation:hang 1.55s backwards}
+.kusu svg{height:100%}
+@keyframes hang{0%{transform:translateY(-110%);animation-timing-function:cubic-bezier(.2,1.3,.4,1)}40%{transform:none}52%{transform:rotate(5deg)}66%{transform:rotate(-5deg)}78%{transform:rotate(4deg)}90%{transform:rotate(-3deg)}}
+.half{transform-origin:0 120px;animation:split .55s 1.55s cubic-bezier(.3,1.7,.5,1) backwards}
+@keyframes split{from{transform:none}}
+.hole{animation:rise .1s 1.55s backwards}
+.tape{transform-origin:0 122px;animation:unroll .7s calc(1.6s + var(--i)*.05s) cubic-bezier(.2,1.2,.4,1) backwards}
+@keyframes unroll{from{transform:scaleY(0);opacity:0}}
+.kend{position:absolute;inset:auto 0 0;padding:44px 16px max(18px,3vh);display:grid;justify-items:center;gap:4px;background:linear-gradient(#5a090700,#5a0907 40px);animation:rise .5s 3.4s backwards}
+.kado .disc{position:absolute;left:33%;top:71.5%;width:34%;height:auto;animation:pop .6s 3.5s cubic-bezier(.2,1.7,.4,1) backwards;transform-origin:center}
+.kanji{font:400 88px "Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif;fill:#ffd766}
+.w1 h2{text-shadow:0 3px 0 #4a0706;animation:pop .6s 3.65s cubic-bezier(.2,1.7,.4,1) backwards}
+
+/* 2 2027 */
+.w2{background:#2a1f4d}
+.wipe{position:absolute;left:var(--x);top:40%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;border-radius:50%;background:var(--w);animation:grow .55s var(--d) cubic-bezier(.3,0,.3,1) backwards}
+.y{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:4px;padding:12px 16px 7vh}
+.digits,.hny{font-family:"Titan One","Arial Rounded MT Bold",sans-serif;line-height:1}
+.digits{display:flex;font-size:min(27vw,44vh,300px)}
+.digits b{font-weight:400;color:var(--k);transform:rotate(var(--t));text-shadow:0 .045em 0 #fff,0 .075em 0 #0006;animation:slam .6s var(--d) cubic-bezier(.2,1.3,.4,1) backwards,tint .4s var(--e) backwards}
+.hny{font-size:min(10.4vw,13vh,104px);color:#ffe45c;white-space:pre;margin:.1em 0 .22em}
+.hny span{display:inline-block;animation:pop .5s var(--d) cubic-bezier(.2,1.9,.4,1) backwards}
+#party.w2 h2{font-size:clamp(26px,5.4vw,42px);animation:rise .4s 4.9s backwards}
+.w2 #psub{animation:rise .4s 5s backwards}
+.popper{position:absolute;bottom:-14px;width:clamp(96px,20vw,230px)}
+.popper.l{left:-10px}.popper.r{right:-10px;transform:scaleX(-1)}
+.popper svg{transform-origin:10% 95%}
+
+/* 3 街頭モニター */
+.w3{--mw:min(92vw,720px);--mh:min(60vh,560px);--mt:max(112px,14vh);background:linear-gradient(#0f0b29,#33256b 52%,#7a3d8c 74%,#241c4a 80%)}
+.cam{position:absolute;inset:0;transform-origin:50% 44%;animation:cam 7s cubic-bezier(.5,0,.3,1) backwards}
+@keyframes cam{0%{transform:scale(.52)}16%{transform:scale(.55)}66%{transform:scale(.74)}78%{transform:scale(.74)}}
+.side{position:absolute;top:-45vh;width:max(80vw,520px);height:160vh}
+.side.l{right:calc(50% + var(--mw)*.4)}.side.r{left:calc(50% + var(--mw)*.4)}
+.blink{opacity:0;animation:blink 2.4s calc(var(--i)*.37s) infinite}
+@keyframes blink{0%,60%,to{opacity:0}70%{opacity:.32}}
+.tower{position:absolute;left:calc(50% - var(--mw)*.5 - 26px);width:calc(var(--mw) + 52px);top:calc(var(--mt) - 180px);bottom:-60vh;border-radius:14px 14px 0 0;background:repeating-linear-gradient(#0000 0 30px,#17122f 30px 44px),repeating-linear-gradient(90deg,#17122f 0 14px,#0000 14px 34px),linear-gradient(90deg,#f2c879,#6f5fa8 30%,#453a80)}
+.sign{position:absolute;left:0;right:0;top:calc(var(--mt) - 106px);margin:auto;width:max-content;padding:4px 22px;border-radius:10px;background:#0c0a1e;color:#fff;font:400 30px/1.3 "Titan One",sans-serif;box-shadow:0 0 0 4px var(--c)}
+.mon{position:absolute;left:0;right:0;top:var(--mt);margin:auto;width:var(--mw);height:var(--mh);padding:10px;border-radius:14px;background:#0c0a1e;box-shadow:0 0 0 3px #57508a,0 0 90px 12px var(--c)}
+.scr{position:relative;width:100%;height:100%;overflow:hidden;border-radius:6px;background:#241a52;container-type:size;display:grid;place-items:center}
+.bd{position:absolute;inset:0;margin:auto;width:min(94cqw,94cqh);height:min(94cqw,94cqh)}
+.put{animation:put .34s var(--d) cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes put{from{transform:scale(1.7);opacity:0}}
+.want{opacity:0}.reach .want{animation:want .5s infinite alternate}.hit .want{animation:none}
+@keyframes want{to{opacity:1}}
+.line{opacity:0;stroke-dasharray:1;stroke-dashoffset:0}
+.hit .line{opacity:.9;animation:line .4s ease-out backwards}
+@keyframes line{from{stroke-dashoffset:1}}
+.bingo{position:absolute;font:400 min(24cqw,40cqh)/1 "Titan One",sans-serif;color:#ffe45c;-webkit-text-stroke:.09em #17112e;paint-order:stroke fill;transform:rotate(-7deg);opacity:0}
+.hit .bingo{opacity:1;animation:slam .5s .4s cubic-bezier(.2,1.5,.4,1) backwards}
+.win3{position:absolute;inset:0;overflow:hidden;display:grid;align-content:center;justify-items:center;gap:6px;padding:10px 14px;background:var(--deep);visibility:hidden}
+.won .win3{visibility:visible;animation:tv .4s cubic-bezier(.3,0,.2,1)}
+@keyframes tv{from{transform:scaleY(.01)}}
+.win3 .rays{--r1:var(--c);--r2:#0000;opacity:.22}
+.win3>:not(.rays){position:relative}
+.trio{width:min(76cqw,96cqh);height:auto}
+#party.w3 h2{font-size:clamp(26px,min(10cqw,15cqh),62px);text-shadow:0 3px 0 #0006}
+.led{position:absolute;left:0;right:0;margin:auto;top:calc(var(--mt) - 52px);width:var(--mw);padding:3px 12px;border-radius:8px;background:#0c0a1e;color:#ffd766;font-size:24px;font-weight:900;line-height:36px;min-height:42px}
+.crowd{position:absolute;left:0;right:0;bottom:0;height:max(25vh,150px);transform-origin:50% 100%;animation:near 7s cubic-bezier(.5,0,.3,1) backwards}
+.crowd svg{height:100%}
+@keyframes near{from{transform:scale(1.12)}}
+.bob{animation:bob .9s calc(var(--i)*-.23s) ease-in-out infinite alternate}
+.hit .bob{animation-duration:.26s;--h:20px}
+@keyframes bob{to{transform:translateY(calc(var(--h)*-1))}}
+
+/* そろったリングが一つずつ順番に光る */
+.win{animation:hop 1.8s ease-out calc(var(--i)*.45s) infinite}
+.shine{opacity:0;animation:shine 1.8s ease-out calc(var(--i)*.45s) infinite}
+.cell.lit{background:radial-gradient(#ffe07a 30%,#ffd76600 72%);animation:lit .4s calc(var(--i)*.45s) backwards}
+@keyframes hop{12%{transform:scale(1.12) translateY(-3px)}40%,to{transform:none}}
+@keyframes shine{12%{opacity:1}55%,to{opacity:0}}
+@keyframes lit{from{background-color:#0000;background-size:0 0;background-position:50%;background-repeat:no-repeat}to{background-position:50%;background-repeat:no-repeat}}
+@media(prefers-reduced-motion:reduce){.shine{opacity:.55}}
+@keyframes turn{to{transform:rotate(1turn)}}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+@keyframes slam{from{transform:scale(6);opacity:0}}
+@keyframes tint{from{color:#fff}}
+@keyframes grow{from{transform:scale(0)}}
+@keyframes open{from{transform:rotate(var(--z));opacity:0}}
+@keyframes rise{from{opacity:0}}
+@media(max-height:520px){
+ .kend{gap:2px;padding-top:26px;padding-bottom:10px}.kado{bottom:104px}.btns{margin-top:4px}.btns button{min-height:44px}#psub{font-size:15px}
+ #party.w1 h2,#party.w2 h2,#party.w3 h2{font-size:25px}.y{padding:8px 16px}.digits{font-size:32vh}
+ .w3{--mh:66vh;--mt:52px}.w3 .sign,.w3 .trio{display:none}.crowd{height:15vh}
+}

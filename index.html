@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>リングトリオ</title>
+<meta name="description" content="2〜4人で遊ぶリング並べゲーム。小・中・大のリングを3×3の盤に置き、同じ色で先に3つそろえた人の勝ち。CPUとも対戦できます。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Titan+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff8ec;--c0:#ff5a43;--c1:#ffc930;--c2:#4bb4f5;--c3:#fbf3e6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#6e1f1b;color:var(--ink);font:500 16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip;transition:background-color .45s}
+body[data-t="0"]{background:#741f1a}body[data-t="1"]{background:#6b4700}body[data-t="2"]{background:#0f4168}body[data-t="3"]{background:#4b4540}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px;border-radius:12px;background:#0004;padding:6px 16px;font-weight:700}
+button:hover:not(:disabled){background:#0006}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.main{background:var(--ink);color:#2b1712}
+.main:hover:not(:disabled){background:#fff}
+h1,h2,h3,p{margin:0}
+svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* 盤 */
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2%;padding:3.4%;border-radius:7%;aspect-ratio:1;
+ background:repeating-linear-gradient(94deg,#0000 0 17px,#3a1b0c2e 18px 20px,#0000 23px 41px,#ffd9a414 43px 45px),linear-gradient(150deg,#96603a,#6d3f22);
+ box-shadow:inset 0 2px 0 #d09a6a,inset 0 -8px 0 #42220f,0 16px 0 -4px #0003,0 26px 40px #0005}
+.cell{padding:0;border-radius:50%;background:none;aspect-ratio:1;touch-action:manipulation}
+.cell:hover:not(:disabled){background:#0002}
+.cell:disabled{opacity:1}
+.groove{fill:none;stroke:#3d1f0f;stroke-width:10.5}
+.glow{fill:none;stroke-width:3;stroke-dasharray:5 4;opacity:.95}
+.dim{opacity:.28}
+.new{transform-origin:50px 50px;animation:drop .32s cubic-bezier(.3,1.5,.5,1)}
+.win{transform-origin:50px 50px}
+@keyframes drop{from{transform:scale(1.35);opacity:0}}
+@keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.no{animation:no .14s 2}
+
+/* 対局 */
+#game{min-height:100%;max-width:1180px;margin:auto;padding:12px 16px 24px;display:flex;flex-direction:column;gap:12px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#say{flex:1 1 240px;min-height:62px}
+#say b{display:block;font-size:clamp(22px,4.6vw,34px);font-weight:900;line-height:1.25;overflow-wrap:anywhere}
+#say span{font-size:15px;display:block}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+.table{flex:1;display:grid;gap:12px;align-content:center;justify-content:center;grid-template-columns:repeat(2,minmax(0,280px));grid-template-areas:"t0 t1" "b b" "t3 t2"}
+.table .board{grid-area:b;width:min(100%,540px,max(280px,100vh - 395px));justify-self:center}
+.tray{border-radius:18px;background:#0003;padding:8px 10px;opacity:.78;transition:opacity .2s}
+.tray.on{opacity:1;background:#0005;box-shadow:0 0 0 3px var(--c)}
+.tray.off{opacity:.3}
+.who{display:flex;justify-content:space-between;gap:6px;font-size:14px;font-weight:700;line-height:1.4}
+.who span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who span:last-child{flex:none}
+.set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.set button{padding:3px;background:none;touch-action:none;border-radius:12px;user-select:none;-webkit-user-select:none}
+.set button svg{max-width:76px;margin:auto;pointer-events:none}
+.set button:disabled{opacity:1}
+.set button.none svg{opacity:.18}
+.set button[aria-pressed=true]{background:#fff3;box-shadow:inset 0 0 0 2px var(--c)}
+.pips{display:flex;justify-content:center;gap:4px;height:9px}
+.pips i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.pips i.x{background:#fff3}
+#ghost{position:fixed;width:110px;pointer-events:none;z-index:9;transform:translate(-50%,-62%);filter:drop-shadow(0 8px 5px #0006)}
+@media(max-width:480px){nav{width:100%;flex-wrap:nowrap}nav button{padding:6px 10px;flex:1 1 auto;white-space:nowrap}}
+@media(min-width:820px){
+ .table{grid-template-columns:minmax(0,230px) minmax(0,auto) minmax(0,230px);grid-template-areas:"t0 b t1" "t3 b t2";column-gap:28px;align-content:center}
+ .table .board{width:min(100vw - 560px,620px,max(320px,100vh - 150px))}
+ .tray{align-self:center;padding:14px}.who{font-size:16px;margin-bottom:6px}
+}
+
+/* 準備 */
+#setup{min-height:100%;max-width:1060px;margin:auto;padding:24px 16px 40px;display:grid;gap:24px;align-content:center;justify-items:center}
+#setup .board{width:min(62vw,250px);transform:rotate(-5deg)}
+form{width:100%;max-width:460px;display:grid;gap:16px}
+h1{font-size:clamp(36px,7vw,52px);font-weight:900;line-height:1.05}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend,label.t{font-weight:700;padding:0;margin-bottom:6px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:#0004;border-radius:14px;padding:4px}
+.seg label{position:relative;text-align:center;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:block;border-radius:10px;padding:8px 4px;font-weight:700}
+.seg input:checked+span{background:var(--ink);color:#2b1712}
+.seg input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.pl{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,128px);gap:8px;align-items:center}
+.dots{display:flex;gap:3px;justify-content:center}
+.dots i{width:20px;height:20px;border-radius:50%;border:5px solid}
+.pl input,select{width:100%;min-height:44px;border:0;border-radius:12px;background:#0004;padding:6px 12px;font-size:16px}
+option{background:#2b1712;color:#fff}
+.go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.go .main{grid-column:1/-1}
+.pl input::placeholder{color:#fff8ecb0}
+.hint{font-size:14px}
+.go .main{font-size:20px;min-height:54px}
+@media(min-width:820px){#setup{grid-template-columns:1fr 1fr;align-items:center;gap:56px}#setup .board{width:min(100%,460px)}}
+
+dialog{border:0;border-radius:24px;background:#fff8ec;color:#2b1712;padding:24px;width:min(640px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:28px;font-weight:900}
+dialog h3{font-size:17px;font-weight:900;margin:10px 0 2px}
+dialog p,dialog li{font-size:15px}
+dialog ul{padding-left:1.3em;margin:14px 0}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:14px}
+.three .board{max-width:200px}
+.three .cell{display:block}
+dialog .main{background:#2b1712;color:#fff8ec;width:100%}
+dialog .main:hover:not(:disabled){background:#4a2a20}
+dialog button{background:#2b171218}
+dialog button:hover:not(:disabled){background:#2b17122e}
+dialog form{max-width:none;gap:10px}
+#newname{width:100%;min-height:48px;border:2px solid #2b1712;border-radius:12px;background:#fff;padding:6px 12px;font-size:18px}
+#nameerr{color:#a5160f;font-weight:700;min-height:1.6em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#recs{list-style:none;padding:0}
+#recs li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 12px;padding:12px 0;border-top:1px solid #2b171233}
+#recs b{font-size:19px;font-weight:900;overflow-wrap:anywhere}
+#recs strong{font-size:30px;font-weight:900;line-height:1;color:#b01b17}
+#recs div{grid-column:1/-1;display:flex;gap:8px}
+#recs button{font-size:14px;padding:6px 14px}
+#recs .sure{background:#b01b17;color:#fff}
+dialog :focus-visible{outline-color:#2b1712}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.win .rim{stroke:#fff;stroke-width:3}}
+</style>
+<link rel="stylesheet" href="fest.css">
+</head>
+<body data-t="0">
+<main id="setup">
+ <div class="board" id="hero" aria-hidden="true"></div>
+ <form id="form">
+  <h1>リングトリオ</h1>
+  <p>小・中・大のリングを順に置き、自分の色を先に3つそろえた人の勝ち。1台を囲んで交代で遊びます。</p>
+  <fieldset><legend>人数</legend><div class="seg" id="num"></div></fieldset>
+  <fieldset><legend>プレイヤー</legend><div id="pls" style="display:grid;gap:8px"></div>
+   <p class="hint">名前を登録すると、人数や色の設定を変えても勝利数が残ります。CPUの名前も自由に変えられます（CPUの勝利数は通算に残りません）。</p></fieldset>
+  <fieldset><legend>使う色の数</legend>
+   <div class="seg" id="perseg">
+    <label><input type="radio" name="per" id="p1" value="1"><span>2色（1人1色）</span></label>
+    <label><input type="radio" name="per" id="p2" value="2"><span>4色（1人2色）</span></label>
+   </div><p id="perfix"></p></fieldset>
+  <fieldset id="twoset"><legend>2色の使い方</legend>
+   <div class="seg">
+    <label><input type="radio" name="free" id="f0" value="0"><span>2色を交互に</span></label>
+    <label><input type="radio" name="free" id="f1" value="1"><span>毎回好きな色</span></label>
+   </div></fieldset>
+  <div class="go"><button class="main" type="submit">対局を始める</button><button type="button" id="recbtn">成績</button><button type="button" class="rules">ルール</button></div>
+ </form>
+</main>
+<main id="game" hidden>
+ <header>
+  <div id="say" role="status"><b></b><span></span></div>
+  <nav><button id="again" class="main" hidden>もう一局</button><button id="undo">一手戻す</button><button class="rules">ルール</button><button id="quit">設定</button></nav>
+ </header>
+ <div class="table" id="table"><div class="board" id="board"></div></div>
+</main>
+<dialog id="dlg" aria-labelledby="rt">
+ <h2 id="rt" tabindex="-1" autofocus style="outline:0">ルール</h2>
+ <p>順番にリングを1つずつ置き、同じ色で次のどれかを先に作れば勝ちです。</p>
+ <div class="three" id="three"></div>
+ <ul>
+  <li>各色の手持ちは小・中・大が3つずつ。1マスには小・中・大を1つずつ、違う色どうしでも重ねて置けます。</li>
+  <li>置いたリングは動かせません。置ける場所がないときはパスになります。</li>
+  <li>全員が置けなくなったら引き分けです。</li>
+  <li>2人では、使う色の数を選べます。4色なら1人が向かい合う2色を担当します。どちらの色で勝ってもかまいませんが、2色を混ぜてそろえても勝ちにはなりません。2色なら1人1色で対戦します。</li>
+  <li>3人では1色を使いません。4人では1人1色です。</li>
+ </ul>
+ <p style="margin-bottom:16px">操作：手持ちのリングを選んでマスをタップするか、マスまでドラッグします。盤の空いている溝を直接タップしても置けます。</p>
+ <button class="main" id="close">閉じる</button>
+</dialog>
+<dialog id="recdlg" aria-labelledby="rect">
+ <h2 id="rect" tabindex="-1" autofocus style="outline:0">成績</h2>
+ <p id="where"></p>
+ <ul id="recs"></ul>
+ <p id="norec">まだ誰も登録されていません。名前を登録して対局すると、ここに勝利数がたまります。</p>
+ <div class="two"><button id="newbtn">名前を登録</button><button class="main" id="recclose">閉じる</button></div>
+</dialog>
+<dialog id="namedlg" aria-labelledby="nt">
+ <form id="nameform"><h2 id="nt">名前を登録</h2>
+  <label for="newname">名前（10文字まで）</label>
+  <input id="newname" maxlength="10" autocomplete="off">
+  <p id="nameerr" role="alert"></p>
+  <div class="two"><button type="button" id="namecancel">やめる</button><button class="main" id="nameok">登録する</button></div></form>
+</dialog>
+<script src="scenes.js"></script>
+<script src="fest.js"></script>
+<script src="records.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
