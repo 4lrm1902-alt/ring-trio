@@ -84,7 +84,7 @@ ${half(1)}${half(-1)}<circle cx="0" cy="120" r="12" fill="#d7261e"/><circle cx="
   const CROWD = crowd();
   const piece = (c, s, x, y, d, cls = '') => `<g class="put ${cls}" style="--d:${d}ms;transform-origin:${x}px ${y}px">${s ? `<circle cx="${x}" cy="${y + 2.5}" r="${RR[s]}" fill="none" stroke="${DARK[c]}" stroke-width="11"/><circle cx="${x}" cy="${y}" r="${RR[s]}" fill="none" stroke="${HEX[c]}" stroke-width="11"/>` : `<circle cx="${x}" cy="${y + 2.5}" r="10" fill="${DARK[c]}"/><circle cx="${x}" cy="${y}" r="10" fill="${HEX[c]}"/>`}</g>`;
   const at = k => [56 + k % 3 * 104, 56 + (k / 3 | 0) * 104];
-  const REACH = 3500, HIT = 5100, WON = 6900;
+  const REACH = 1850, HIT = 2700, WON = 4200;
   function city(o) {
     const w = o.c, [p, q] = [1, 2, 3].map(i => (w + i) % 4);
     // 空想の対局。毎回ちがう一列（斜め・横・縦）でそろう
@@ -99,7 +99,7 @@ ${half(1)}${half(-1)}<circle cx="0" cy="120" r="12" fill="#d7261e"/><circle cx="
 <div class="mon"><div class="scr"><svg class="bd" viewBox="0 0 320 320" aria-hidden="true"><rect width="320" height="320" rx="24" fill="#7f4c2b"/><path d="M0 296Q0 320 24 320H296Q320 320 320 296V288Q320 312 296 312H24Q0 312 0 288Z" fill="#42220f"/>
 ${seq(9, k => { const [x, y] = at(k); return `<circle cx="${x}" cy="${y}" r="10" fill="#3d1f0f"/><circle cx="${x}" cy="${y}" r="25" fill="none" stroke="#3d1f0f" stroke-width="11"/><circle cx="${x}" cy="${y}" r="41" fill="none" stroke="#3d1f0f" stroke-width="11"/>`; })}
 <circle class="want" cx="${bx}" cy="${by}" r="41" fill="none" stroke="${HEX[w]}" stroke-width="7" stroke-dasharray="14 11.7"/>
-${mv.map(([c, s, k], i) => piece(c, s, ...at(k), 700 + i*430)).join('')}${piece(w, 2, bx, by, HIT, 'last')}
+${mv.map(([c, s, k], i) => piece(c, s, ...at(k), 400 + i*230)).join('')}${piece(w, 2, bx, by, HIT, 'last')}
 <path class="line" pathLength="1" d="M${ax} ${ay}L${bx} ${by}" stroke="#fff" stroke-width="13" stroke-linecap="round"/></svg>
 <div class="bingo" aria-hidden="true">BINGO!</div>
 <div class="win3"><div class="rays"></div><svg class="trio" viewBox="0 0 300 104" aria-hidden="true">${[2, 2, 2].map((s, i) => piece(w, s, 50 + i*100, 51, WON + 250 + i*130)).join('')}</svg>${words}${btns}</div></div></div>
