@@ -7,7 +7,7 @@ const Scenes = (() => {
   const words = '<h2 id="pt"></h2><p id="psub"></p>';
   const btns = '<div class="btns"><button class="main" id="pagain">もう一局</button><button id="psee">盤面を見る</button></div>';
 
-  /* ---- 1 門松：くす玉が割れて門松が現れ、一気に寄る ---- */
+  /* ---- 1 門松：くす玉が割れて光があふれ、大きな門松が現れて迫ってくる ---- */
   const pt = (r, a) => `${(100 + r * Math.sin(a)).toFixed(1)} ${(100 - r * Math.cos(a)).toFixed(1)}`;
   const fan = seq(17, i => { const w = .101, c = i % 2;
     return `<g class="fan" style="--a:${(i - 8) * 11.2}deg;--z:-90deg"><path d="M${pt(30, -w)}L${pt(98, -w)}L${pt(98, w)}L${pt(30, w)}Z" fill="${c ? '#fff8ec' : '#ffd766'}"/><path d="M${pt(82, -w)}L${pt(98, -w)}L${pt(98, w)}L${pt(82, w)}Z" fill="${c ? '#d7261e' : '#b01b17'}"/></g>`; });
@@ -29,10 +29,10 @@ ${flower(98, 330, 25, '#f2a7b5')}${flower(202, 330, 25, '#fff8ec')}${flower(126,
 ${[[-74, 250, '#d7261e'], [-50, 300, '#fff8ec'], [-26, 270, '#4bb4f5'], [26, 285, '#2f9d57'], [50, 255, '#fff8ec'], [74, 295, '#d7261e']].map(([x, l, c], i) => `<g class="tape" style="--i:${i}"><path d="M${x * .2} 124C${x} 170 ${x * 1.6} ${120 + l * .5} ${x * 1.25} ${120 + l * .7}S${x * 1.7} ${110 + l} ${x * 1.4} ${125 + l}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/></g>`).join('')}
 ${half(1)}${half(-1)}<circle cx="0" cy="120" r="12" fill="#d7261e"/><circle cx="0" cy="120" r="5" fill="#ffd766"/></svg>`;
   const pine = o => ({
-    cls: 'w1', done: 4200,
-    html: `<div class="rays"></div><div class="kfan" aria-hidden="true"><svg viewBox="0 0 200 104">${fan}</svg></div><div class="sea">${sea}</div><div class="kusu">${kusu}</div><div class="kado">${kado}<svg class="disc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#ffd766"/><circle cx="100" cy="100" r="90" fill="#3a0d0c"/><circle cx="100" cy="103" r="72" fill="none" stroke="${o.dark}" stroke-width="13"/><circle cx="100" cy="100" r="72" fill="none" stroke="${o.color}" stroke-width="13"/><text class="kanji" x="100" y="132" text-anchor="middle">祝</text></svg></div>
+    cls: 'w1', done: 3950,
+    html: `<div class="rays"></div><div class="kfan" aria-hidden="true"><svg viewBox="0 0 200 104">${fan}</svg></div><div class="sea">${sea}</div><div class="kusu">${kusu}</div><div class="kado">${kado}<svg class="disc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#ffd766"/><circle cx="100" cy="100" r="90" fill="#3a0d0c"/><circle cx="100" cy="103" r="72" fill="none" stroke="${o.dark}" stroke-width="13"/><circle cx="100" cy="100" r="72" fill="none" stroke="${o.color}" stroke-width="13"/><text class="kanji" x="100" y="132" text-anchor="middle">祝</text></svg></div><div class="light"></div>
 <div class="kend">${words}${btns}</div>`,
-    rain: {cols: ['#ffd766', '#fff8ec', '#ff5a43', '#f2a7b5', '#e0a91f'], flowers: .3, pop: [1560, .5, .3], shots: [3250, 4400, 5600], from: 2400, to: 11000},
+    rain: {cols: ['#ffd766', '#fff8ec', '#ff5a43', '#f2a7b5', '#e0a91f'], flowers: .3, pop: [1560, .5, .3], shots: [2500, 3900, 5200], from: 2400, to: 11000},
   });
 
   /* ---- 2 2027：一文字ごとに画面の色が変わり、クラッカーが鳴る ---- */
