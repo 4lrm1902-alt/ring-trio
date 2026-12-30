@@ -23,27 +23,39 @@ body.fest[data-fest="3"]{--r1:#8a4bff;--r2:#19b5e8;background:#1c1740}
 .w1{background:#b01b17}
 .w1 .rays{opacity:.8}
 .kfan{position:absolute;left:50%;top:50%;width:min(128vh,150vw);transform:translate(-50%,-62%)}
-.fan{transform-origin:100px 100px;transform:rotate(var(--a));animation:open .9s 2.55s cubic-bezier(.2,1.2,.4,1) backwards}
+.fan{transform-origin:100px 100px;transform:rotate(var(--a));animation:open .9s 2.93s cubic-bezier(.2,1.2,.4,1) backwards}
 .sea{position:absolute;left:0;right:0;bottom:0;height:clamp(44px,12vh,110px)}
 .sea svg{width:100%;height:100%}
-.kado{--kh:min(72vh,148vw);position:absolute;left:50%;bottom:clamp(150px,24vh,230px);height:var(--kh);aspect-ratio:300/460;margin-left:calc(var(--kh)*-.326);transform-origin:50% 98%;animation:zoom 1.5s 2.3s cubic-bezier(.3,0,.2,1) backwards}
+.kado{--kh:min(72vh,148vw);position:absolute;left:50%;bottom:clamp(150px,24vh,230px);height:var(--kh);aspect-ratio:300/460;margin-left:calc(var(--kh)*-.326);transform-origin:50% 98%;animation:zoom 1.5s 2.68s cubic-bezier(.3,0,.2,1) backwards}
 .kado>svg:first-child{height:100%}
 @keyframes zoom{0%{transform:scale(.8);opacity:0}3%{opacity:1}72%{transform:scale(1.07)}to{transform:none}}
 /* くす玉からあふれた光が画面を覆い、引いたときには門松が大きく立っている */
-.light{position:absolute;left:50%;top:30vh;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;border-radius:50%;background:radial-gradient(#fffdf0 0 12%,#ffe9a0 30%,#ffd766 60%);opacity:0;pointer-events:none;animation:light 1.35s 1.7s backwards}
+.light{position:absolute;left:50%;top:calc(var(--bh)*.536);width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;border-radius:50%;background:radial-gradient(#fffdf0 0 12%,#ffe9a0 30%,#ffd766 60%);opacity:0;pointer-events:none;animation:light 1.35s 2.14s backwards}
 @keyframes light{0%{transform:scale(0);opacity:1;animation-timing-function:cubic-bezier(.5,0,.6,1)}42%{transform:none;opacity:1}52%{opacity:1}to{transform:none;opacity:0}}
-.kusu{position:absolute;left:50%;top:0;height:60vh;aspect-ratio:300/420;margin-left:calc(60vh*-.3571);transform-origin:50% 0;animation:hang 1.55s backwards}
+.kusu{position:absolute;left:50%;top:0;height:60vh;aspect-ratio:300/420;margin-left:calc(60vh*-.3571);transform-origin:50% 0;animation:rise .05s 2.6s backwards}
 .kusu svg{height:100%}
-@keyframes hang{0%{transform:translateY(-110%);animation-timing-function:cubic-bezier(.2,1.3,.4,1)}40%{transform:none}52%{transform:rotate(5deg)}66%{transform:rotate(-5deg)}78%{transform:rotate(4deg)}90%{transform:rotate(-3deg)}}
-.half{transform-origin:0 120px;animation:split .55s 1.55s cubic-bezier(.3,1.7,.5,1) backwards}
-@keyframes split{from{transform:none}}
-.hole{animation:rise .1s 1.55s backwards}
-.tape{transform-origin:0 122px;animation:unroll .7s calc(1.6s + var(--i)*.05s) cubic-bezier(.2,1.2,.4,1) backwards}
-@keyframes unroll{from{transform:scaleY(0);opacity:0}}
-.kend{position:absolute;inset:auto 0 0;padding:44px 16px max(18px,3vh);display:grid;justify-items:center;gap:4px;background:linear-gradient(#5a090700,#5a0907 40px);animation:rise .5s 3.1s backwards}
-.kado .disc{position:absolute;left:33%;top:71.5%;width:34%;height:auto;animation:pop .6s 3.2s cubic-bezier(.2,1.7,.4,1) backwards;transform-origin:center}
+.half{transform-origin:0 120px}
+.tape{transform-origin:0 122px}
+/* 登場用のくす玉：落ちる → 振り子のように揺れて収まる → ひもが引かれて震え、光が漏れる → 割れる */
+.w1{--bh:min(92vh,158vw)}
+.ball{position:absolute;left:50%;top:0;height:var(--bh);aspect-ratio:400/560;margin-left:calc(var(--bh)*-.3571);opacity:0;animation:drop1 2.65s backwards}
+.ball svg{height:100%}
+@keyframes drop1{0%{transform:translateY(-120%);opacity:1;animation-timing-function:cubic-bezier(.5,0,.9,.6)}14%{transform:translateY(2.5%);animation-timing-function:ease-out}20%{transform:translateY(-2.5%);animation-timing-function:ease-in-out}27%{transform:translateY(.8%)}33%,99.9%{transform:none;opacity:1}to{transform:none;opacity:0}}
+.sway{height:100%;transform-origin:50% 0;animation:sway 1.6s ease-in-out backwards}
+@keyframes sway{0%{transform:rotate(9deg)}20%{transform:rotate(10deg)}42%{transform:rotate(-7.5deg)}62%{transform:rotate(5deg)}81%{transform:rotate(-2.4deg)}}
+.tug{transform:translateY(60px);opacity:0;animation:tug .75s 1.45s backwards}
+@keyframes tug{0%{transform:none;opacity:1}20%{transform:translateY(16px);opacity:1}38%{transform:translateY(-3px)}56%{transform:translateY(20px);opacity:1}to{transform:translateY(190px);opacity:1}}
+.shake{animation:shake .09s 1.52s 4 alternate}
+@keyframes shake{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+.seam{opacity:0;transform-origin:0 300px;animation:seam .42s 1.52s ease-in}
+@keyframes seam{0%{transform:scaleX(.1);opacity:0}30%{opacity:1}to{transform:scaleX(2.4);opacity:1}}
+.core{transform-origin:0 300px;animation:pop .3s 1.9s backwards}
+.bhalf{transform-origin:0 170px;transform:rotate(var(--o));animation:crack .62s 1.9s cubic-bezier(.4,.9,.5,1.15) backwards}
+@keyframes crack{from{transform:none}}
+.kend{position:absolute;inset:auto 0 0;padding:44px 16px max(18px,3vh);display:grid;justify-items:center;gap:4px;background:linear-gradient(#5a090700,#5a0907 40px);animation:rise .5s 3.45s backwards}
+.kado .disc{position:absolute;left:33%;top:71.5%;width:34%;height:auto;animation:pop .6s 3.55s cubic-bezier(.2,1.7,.4,1) backwards;transform-origin:center}
 .kanji{font:400 88px "Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif;fill:#ffd766}
-.w1 h2{text-shadow:0 3px 0 #4a0706;animation:pop .6s 3.35s cubic-bezier(.2,1.7,.4,1) backwards}
+.w1 h2{text-shadow:0 3px 0 #4a0706;animation:pop .6s 3.7s cubic-bezier(.2,1.7,.4,1) backwards}
 
 /* 2 2027 */
 .w2{background:#2a1f4d}

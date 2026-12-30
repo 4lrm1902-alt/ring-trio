@@ -28,11 +28,23 @@ ${flower(98, 330, 25, '#f2a7b5')}${flower(202, 330, 25, '#fff8ec')}${flower(126,
   const kusu = `<svg viewBox="-150 0 300 420" aria-hidden="true"><path d="M0 -40V122" stroke="#fff8ec" stroke-width="7"/><path d="M0 -40V122" stroke="#d7261e" stroke-width="7" stroke-dasharray="9 9"/>
 ${[[-74, 250, '#d7261e'], [-50, 300, '#fff8ec'], [-26, 270, '#4bb4f5'], [26, 285, '#2f9d57'], [50, 255, '#fff8ec'], [74, 295, '#d7261e']].map(([x, l, c], i) => `<g class="tape" style="--i:${i}"><path d="M${x * .2} 124C${x} 170 ${x * 1.6} ${120 + l * .5} ${x * 1.25} ${120 + l * .7}S${x * 1.7} ${110 + l} ${x * 1.4} ${125 + l}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/></g>`).join('')}
 ${half(1)}${half(-1)}<circle cx="0" cy="120" r="12" fill="#d7261e"/><circle cx="0" cy="120" r="5" fill="#ffd766"/></svg>`;
+  // 登場用の大きなくす玉。(0,170) を軸に、中央の菊ごと左右へ割れる。光で隠れている間に上の kusu と入れ替わる
+  const gore = rx => `M0 170A${rx} 130 0 0 0 0 430Z`;
+  const kiku = [[62, '#fff8ec', '#e3c9a0'], [42, '#ffd766', '#c9921c']].map(([r, c, e], k) => seq(16, i => `<ellipse cx="0" cy="${300 - r * .62}" rx="${r * .155}" ry="${r * .4}" fill="${c}" stroke="${e}" stroke-width="1.6" transform="rotate(${i * 22.5 + k * 11.25} 0 300)"/>`)).join('') + '<circle cx="0" cy="300" r="11" fill="#d7261e"/>';
+  const bigHalf = m => `<g class="bhalf" style="--o:${m * 74}deg"><g transform="scale(${m} 1)"><g clip-path="url(#bh)">
+${[[130, '#e8b42f'], [112, '#c4221a'], [84, '#f3cb52'], [50, '#c4221a'], [18, '#f3cb52']].map(([rx, c]) => `<path d="${gore(rx)}" fill="${c}" stroke="#fff3cf" stroke-width="2.5"/>`).join('')}
+${flower(-70, 232, 17, '#fff8ec')}${flower(-99, 300, 18, '#d7261e')}${flower(-70, 368, 17, '#fff8ec')}${flower(-28, 200, 11, '#f2a7b5')}${flower(-28, 400, 11, '#f2a7b5')}${kiku}
+<path d="M0 170A130 130 0 0 0 0 430A150 150 0 0 1 -104 222A130 130 0 0 1 0 170Z" fill="#5a1200" opacity="${m > 0 ? .2 : .34}"/>${m > 0 ? '<path d="M-26 186Q-88 206 -108 262" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".6"/>' : ''}</g>
+<path d="M0 170V430" stroke="#8a5a08" stroke-width="5"/></g></g>`;
+  const ball = `<svg viewBox="-200 0 400 560" aria-hidden="true"><defs><radialGradient id="cg"><stop offset="0" stop-color="#fffdf0"/><stop offset=".4" stop-color="#fff0b0"/><stop offset="1" stop-color="#ffd766" stop-opacity="0"/></radialGradient><clipPath id="bh"><path d="${gore(130)}"/></clipPath></defs><path d="M0 -300V172" stroke="#fff8ec" stroke-width="9"/><path d="M0 -300V172" stroke="#d7261e" stroke-width="9" stroke-dasharray="11 11"/>
+<g class="tug"><path d="M0 426V462" stroke="#ffd766" stroke-width="6"/><circle cx="0" cy="466" r="11" fill="#ffd766"/><path d="M-13 474H13L20 548Q0 558 -20 548Z" fill="#d7261e"/><path d="M-7 480L-10 550M0 480V552M7 480L10 550" stroke="#8d1210" stroke-width="2.5"/><path d="M-14 484H14" stroke="#ffd766" stroke-width="6"/></g>
+<circle class="core" cx="0" cy="300" r="170" fill="url(#cg)"/><g class="shake">${bigHalf(1)}${bigHalf(-1)}</g><path class="seam" d="M0 172L7 300L0 428L-7 300Z" fill="#fffdf0" stroke="#ffe9a0" stroke-width="4"/>
+<circle cx="0" cy="170" r="16" fill="#d7261e"/><circle cx="0" cy="170" r="7" fill="#ffd766"/></svg>`;
   const pine = o => ({
-    cls: 'w1', done: 3950,
-    html: `<div class="rays"></div><div class="kfan" aria-hidden="true"><svg viewBox="0 0 200 104">${fan}</svg></div><div class="sea">${sea}</div><div class="kusu">${kusu}</div><div class="kado">${kado}<svg class="disc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#ffd766"/><circle cx="100" cy="100" r="90" fill="#3a0d0c"/><circle cx="100" cy="103" r="72" fill="none" stroke="${o.dark}" stroke-width="13"/><circle cx="100" cy="100" r="72" fill="none" stroke="${o.color}" stroke-width="13"/><text class="kanji" x="100" y="132" text-anchor="middle">祝</text></svg></div><div class="light"></div>
+    cls: 'w1', done: 4300,
+    html: `<div class="rays"></div><div class="kfan" aria-hidden="true"><svg viewBox="0 0 200 104">${fan}</svg></div><div class="sea">${sea}</div><div class="kusu">${kusu}</div><div class="ball"><div class="sway">${ball}</div></div><div class="kado">${kado}<svg class="disc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#ffd766"/><circle cx="100" cy="100" r="90" fill="#3a0d0c"/><circle cx="100" cy="103" r="72" fill="none" stroke="${o.dark}" stroke-width="13"/><circle cx="100" cy="100" r="72" fill="none" stroke="${o.color}" stroke-width="13"/><text class="kanji" x="100" y="132" text-anchor="middle">祝</text></svg></div><div class="light"></div>
 <div class="kend">${words}${btns}</div>`,
-    rain: {cols: ['#ffd766', '#fff8ec', '#ff5a43', '#f2a7b5', '#e0a91f'], flowers: .3, pop: [1560, .5, .3], shots: [2500, 3900, 5200], from: 2400, to: 11000},
+    rain: {cols: ['#ffd766', '#fff8ec', '#ff5a43', '#f2a7b5', '#e0a91f'], flowers: .3, pop: [1930, .5, .44], shots: [2850, 4250, 5550], from: 2750, to: 11000},
   });
 
   /* ---- 2 2027：一文字ごとに画面の色が変わり、クラッカーが鳴る ---- */
